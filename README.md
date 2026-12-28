@@ -50,7 +50,7 @@ The notebook [throw_ball_MLP.ipynb](throw_ball_MLP.ipynb):
 
 1. Computes the exact path at 20 evenly spaced times between 0 s and 1.5 s, and adds the same level of noise (0.1 m).
 2. Builds a multilayer perceptron (MLP) with one input (time), two hidden layers of 8 `tanh` neurons and one linear output (height), for a total of 97 parameters.
-3. Minimises the sum of squared errors by gradient descent (200 steps, step size 0.0025).
+3. Minimises the sum of squared errors by gradient descent (1000 steps, step size 0.0025).
 4. Evaluates the trained network up to 2.5 s, beyond the training data.
 
 ### Results
@@ -59,8 +59,8 @@ The notebook [throw_ball_MLP.ipynb](throw_ball_MLP.ipynb):
 
 *Height (m) against time (s): network in blue, noisy training data in orange, exact path in green. The equation is continued below y = 0, ignoring the ground.*
 
-- **Between 0 s and 1.5 s, the network follows the data.** The final loss is 0.586 m² over 20 points, a root-mean-square error of about 0.17 m. More steps would bring it closer to the 0.1 m noise level.
-- **After 1.5 s, the prediction is wrong.** The network levels off near 2 m, while the ball reaches the ground at about 1.8 s.
+- **Between 0 s and 1.5 s, the network follows the data.** The final loss is 0.238 m² over 20 points, a root-mean-square error of about 0.11 m, close to the 0.1 m noise level.
+- **After 1.5 s, the prediction is wrong.** At 1.8 s, when the ball reaches the ground, the network still predicts a height of 1.84 m. It then levels off, at 1.39 m for 2.5 s.
 
 The network is a combination of `tanh` functions, which flatten out away from the training data. Nothing in the loss tells it that the acceleration is constant. The physical model has that knowledge built into its equation, with 3 parameters instead of 97.
 
