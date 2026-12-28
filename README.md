@@ -21,13 +21,13 @@ This is a fit of three physical parameters, not a neural network. The `MLP` clas
 
 ## Results
 
-Values from the run saved in the notebook, with a final loss of 0.138 m²:
+Values from the run saved in the notebook, with a final loss of 0.143 m²:
 
 | Parameter | True value | Estimate |
 |---|---|---|
-| `h0` | 1.5 m | 1.503 m |
-| `v0` | 8 m/s | 8.061 m/s |
-| `g` | 9.81 m/s² | 10.023 m/s² |
+| `h0` | 1.5 m | 1.470 m |
+| `v0` | 8 m/s | 7.963 m/s |
+| `g` | 9.81 m/s² | 9.504 m/s² |
 
 ![Noisy path and fitted path](assets/fit.png)
 
@@ -35,8 +35,8 @@ Values from the run saved in the notebook, with a final loss of 0.138 m²:
 
 ### Limitations
 
-- **Results change between runs.** The noise and starting values are random and no seed is set. Three further runs gave `g` between 8.87 and 9.48 m/s².
-- **The fit has not fully converged.** `g` was still rising slowly after 2000 steps in the saved run.
+- **Results change between runs.** The noise and starting values are random and no seed is set. Other runs gave `g` between 8.87 and 10.02 m/s².
+- **The fit has not fully converged.** After 2000 steps, `g` is 9.504 m/s² in the saved run, while the exact least-squares solution for the same data is 9.534 m/s².
 
 ## Getting started
 
